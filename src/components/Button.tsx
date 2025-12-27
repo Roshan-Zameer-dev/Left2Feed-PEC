@@ -11,6 +11,7 @@ interface ButtonProps {
   disabled?: boolean;
   type?: 'button' | 'submit' | 'reset';
   onClick?: () => void;
+  className?: string;
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -23,9 +24,10 @@ const Button: React.FC<ButtonProps> = ({
   disabled = false,
   type = 'button',
   onClick,
+  className = '',
 }) => {
   const baseClasses = 'inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2';
-  
+
   const variantClasses = {
     primary: 'bg-primary-600 hover:bg-primary-700 text-white focus:ring-primary-500 disabled:bg-primary-300',
     secondary: 'bg-secondary-600 hover:bg-secondary-700 text-white focus:ring-secondary-500 disabled:bg-secondary-300',
@@ -45,6 +47,7 @@ const Button: React.FC<ButtonProps> = ({
     ${sizeClasses[size]}
     ${fullWidth ? 'w-full' : ''}
     ${(disabled || isLoading) ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer transform hover:scale-105'}
+    ${className}
   `.trim();
 
   return (
