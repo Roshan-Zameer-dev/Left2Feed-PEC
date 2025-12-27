@@ -36,32 +36,32 @@ const About: React.FC = () => {
     { number: "95%", label: "Success Rate", icon: "✅" }
   ];
 
-  const team = [
-    {
-      name: "Rajesh K",
-      role: "Founder & CEO",
-      image: "https://raw.githubusercontent.com/Rajesh-k11/Left2feed/main/Pics/WhatsApp%20Image%202025-06-30%20at%2000.54.35_63608bea.jpg",
-      bio: "Former tech executive passionate about solving hunger through technology"
-    },
-    {
-      name: "Dineshwaran",
-      role: "CTO",
-      image: "https://raw.githubusercontent.com/Rajesh-k11/Left2feed/main/Pics/dinesh.jpg",
-      bio: "AI expert focused on optimizing food distribution networks"
-    },
-    {
-      name: "Jeeva R",
-      role: "Head of Operations",
-      image: "https://images.pexels.com/photos/3756679/pexels-photo-3756679.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop",
-      bio: "NGO veteran with 15+ years in community outreach and food security"
-    },
-    {
-      name: "Chandru R",
-      role: "Head of Technology",
-      image: "https://images.pexels.com/photos/3778876/pexels-photo-3778876.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop",
-      bio: "Full-stack developer specializing in scalable platforms and mobile applications"
-    }
-  ];
+  // const team = [
+  //   {
+  //     name: "Rajesh K",
+  //     role: "Founder & CEO",
+  //     image: "https://raw.githubusercontent.com/Rajesh-k11/Left2feed/main/Pics/WhatsApp%20Image%202025-06-30%20at%2000.54.35_63608bea.jpg",
+  //     bio: "Former tech executive passionate about solving hunger through technology"
+  //   },
+  //   {
+  //     name: "Dineshwaran",
+  //     role: "CTO",
+  //     image: "https://raw.githubusercontent.com/Rajesh-k11/Left2feed/main/Pics/dinesh.jpg",
+  //     bio: "AI expert focused on optimizing food distribution networks"
+  //   },
+  //   {
+  //     name: "Jeeva R",
+  //     role: "Head of Operations",
+  //     image: "https://images.pexels.com/photos/3756679/pexels-photo-3756679.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop",
+  //     bio: "NGO veteran with 15+ years in community outreach and food security"
+  //   },
+  //   {
+  //     name: "Chandru R",
+  //     role: "Head of Technology",
+  //     image: "https://images.pexels.com/photos/3778876/pexels-photo-3778876.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop",
+  //     bio: "Full-stack developer specializing in scalable platforms and mobile applications"
+  //   }
+  // ];
 
   return (
     <div className="min-h-screen pt-16 bg-gray-50 dark:bg-gray-900">
@@ -178,7 +178,7 @@ const About: React.FC = () => {
         </div>
       </section>
 
-      {/* Team */}
+      {/* Team
       <section className="py-16 bg-white dark:bg-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
@@ -214,7 +214,7 @@ const About: React.FC = () => {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* How It Started */}
       <section className="py-16 bg-gray-50 dark:bg-gray-900">

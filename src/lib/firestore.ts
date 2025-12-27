@@ -1,4 +1,4 @@
-import { collection, addDoc, serverTimestamp, getDocs, query, where, doc, updateDoc } from 'firebase/firestore';
+import { collection, addDoc, serverTimestamp, getDocs, query, where, doc, updateDoc, orderBy } from 'firebase/firestore';
 import { geohashForLocation, geohashQueryBounds, distanceBetween } from 'geofire-common';
 import { db } from './firebase';
 
@@ -6,6 +6,7 @@ const foodListingsCollection = collection(db, 'foodListings');
 
 export interface FoodListingData {
   donorId: string;
+  donorName: string;
   foodType: string;
   dishName: string;
   servings: string;
@@ -48,32 +49,38 @@ export const addFoodListing = async (listingData: Omit<FoodListingData, 'status'
 };
 
 export const getFoodListings = async (center: { lat: number, lng: number }, radiusInM: number) => {
-  const radiusInKm = radiusInM / 1000;
+  try {
+    // simplified query to ensure user sees their data immediately
+    // fetching all available listings ordered by creation time (newest first)
+    const q = query(
+      foodListingsCollection,
+      where('status', '==', 'available'),
+      orderBy('createdAt', 'desc')
+    );
 
-  const bounds = geohashQueryBounds([center.lat, center.lng], radiusInKm);
-  const promises = [];
-  for (const b of bounds) {
-    const q = query(foodListingsCollection, where('geohash', '>=', b[0]), where('geohash', '<=', b[1]));
-    promises.push(getDocs(q));
-  }
+    const snapshot = await getDocs(q);
 
-  const snapshots = await Promise.all(promises);
-  const listings: any[] = [];
-  for (const snap of snapshots) {
-    for (const doc of snap.docs) {
-      const lat = doc.get('location.lat');
-      const lng = doc.get('location.lng');
+    return snapshot.docs.map(doc => {
+      const data = doc.data();
+      const lat = data.location?.lat;
+      const lng = data.location?.lng;
 
-      // We have to filter out a few false positives due to GeoHash
-      // accuracy, but most will be accurate
-      const distanceInKm = distanceBetween([lat, lng], [center.lat, center.lng]);
-      if (distanceInKm <= radiusInKm) {
-        listings.push({ id: doc.id, ...doc.data() });
+      // Calculate distance if location exists
+      let distanceInKm = 0;
+      if (lat && lng) {
+        distanceInKm = distanceBetween([lat, lng], [center.lat, center.lng]);
       }
-    }
-  }
 
-  return listings;
+      return {
+        id: doc.id,
+        ...data,
+        distanceInKm
+      };
+    });
+  } catch (error) {
+    console.error("Error fetching food listings:", error);
+    return [];
+  }
 };
 
 export const claimFoodListing = async (listingId: string, receiverId: string) => {
