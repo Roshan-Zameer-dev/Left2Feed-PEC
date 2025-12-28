@@ -10,7 +10,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Login from './pages/Login';
 import Register from './pages/Register';
-// import ProfileSetup from './pages/ProfileSetup';
+import ProfileSetup from './pages/ProfileSetup';
 import ListFood from './pages/ListFood';
 import FoodFeed from './pages/FoodFeed';
 import Dashboard from './pages/Dashboard';
@@ -68,11 +68,11 @@ const AppContent: React.FC = () => {
           <Route path="/register" element={!user ? <Register /> : <Navigate to="/dashboard" />} />
           <Route path="/admin-login" element={<AdminLogin />} />
           
-          {/* <Route path="/profile-setup" element={
+          <Route path="/profile-setup" element={
             <ProtectedRoute>
               <ProfileSetup />
             </ProtectedRoute>
-          } /> */}
+          } />
           
           <Route path="/list-food" element={
             <ProtectedRoute>

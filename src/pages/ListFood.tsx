@@ -76,10 +76,10 @@ const ListFood: React.FC = () => {
 
       await addFoodListing({
         donorId: user.id,
-        donorName: user.name || 'Anonymous Donor',
         ...listing,
         location: listing.location,
         image: imageUrl,
+        status: 'available',
       });
 
       setSubmitted(true);
